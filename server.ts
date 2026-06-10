@@ -57,6 +57,15 @@ if (!fs.existsSync(PERSONALITIES_FILE)) {
 app.use(express.json());
 app.use(cookieParser());
 
+// Gemini API Key Route
+app.get("/api/gemini-key", (req, res) => {
+  const apiKey = process.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({ error: "Gemini API key not configured on server" });
+  }
+  res.json({ key: apiKey });
+});
+
 // Personality Routes
 app.get("/api/personalities", (req, res) => {
   try {
