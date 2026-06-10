@@ -1,0 +1,5 @@
+{
+  "name": "Jarvis AI Assistant",
+  "description": "A futuristic, voice-activated AI assistant inspired by Jarvis. Features real-time voice interaction, Spotify music control, and holographic image presentation.",
+  "requestFramePermissions": ["microphone"]
+}
