@@ -104,11 +104,17 @@ export const JarvisUI: React.FC = () => {
   return (
     <div className="min-h-screen bg-jarvis-dark flex flex-col items-center justify-center p-4 md:p-6 relative overflow-x-hidden">
       {/* Background Grid */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none" 
+      <div className="absolute inset-0 opacity-15 pointer-events-none"
            style={{ backgroundImage: 'radial-gradient(var(--color-jarvis-blue) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-      
-      {/* Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-jarvis-blue/5 blur-[120px] rounded-full pointer-events-none" />
+
+      {/* Primary Ambient Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-jarvis-blue/8 blur-[120px] rounded-full pointer-events-none" />
+
+      {/* Secondary Ambient Glow - Enhanced */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-jarvis-blue/5 blur-[150px] rounded-full pointer-events-none" />
+
+      {/* Tertiary Subtle Glow */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-jarvis-blue/6 blur-[140px] rounded-full pointer-events-none" />
 
       {/* Holographic Projector Overlay */}
       <AnimatePresence>
@@ -150,8 +156,8 @@ export const JarvisUI: React.FC = () => {
               />
               
               {/* Holographic Grid Overlay */}
-              <div className="absolute inset-0 pointer-events-none opacity-20" 
-                   style={{ backgroundImage: 'linear-gradient(var(--color-jarvis-blue) 1px, transparent 1px), linear-gradient(90deg, var(--color-jarvis-blue) 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+              <div className="absolute inset-0 pointer-events-none opacity-30"
+                   style={{ backgroundImage: 'linear-gradient(var(--color-jarvis-blue) 1px, transparent 1px), linear-gradient(90deg, var(--color-jarvis-blue) 1px, transparent 1px)', backgroundSize: '20px 20px', boxShadow: 'inset 0 0 60px rgba(255,60,60,0.15)' }} />
               
               {/* Scanline Effect */}
               <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] bg-[length:100%_4px,3px_100%]" />
@@ -281,13 +287,13 @@ export const JarvisUI: React.FC = () => {
               whileHover={{ scale: 1.05, rotateX: 6, rotateY: -6 }}
               whileTap={{ scale: 0.95 }}
               animate={{
-                boxShadow: isSpeaking 
-                  ? "0 0 80px rgba(255, 60, 60, 0.8)" 
-                  : isConnected 
-                    ? "0 0 60px rgba(255, 60, 60, 0.4)" 
-                    : "0 0 20px rgba(255, 255, 255, 0.1)"
+                boxShadow: isSpeaking
+                  ? "0 0 100px rgba(255, 60, 60, 1), inset 0 0 40px rgba(255, 60, 60, 0.35)"
+                  : isConnected
+                    ? "0 0 80px rgba(255, 60, 60, 0.6), inset 0 0 30px rgba(255, 60, 60, 0.25)"
+                    : "0 0 30px rgba(255, 255, 255, 0.15), inset 0 0 15px rgba(255, 255, 255, 0.08)"
               }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 md:w-40 md:h-40 rounded-full bg-black border-2 border-jarvis-blue/30 flex items-center justify-center group cursor-pointer overflow-hidden z-20 shadow-[inset_0_0_20px_rgba(255,60,60,0.25)]"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 md:w-40 md:h-40 rounded-full bg-black border-2 border-jarvis-blue/40 flex items-center justify-center group cursor-pointer overflow-hidden z-20"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -322,12 +328,12 @@ export const JarvisUI: React.FC = () => {
                     referrerPolicy="no-referrer"
                   />
                   
-                  {/* Internal Glow */}
+                  {/* Internal Glow - Enhanced */}
                   {isConnected && (
-                    <motion.div 
-                      animate={{ opacity: [0.2, 0.5, 0.2] }}
+                    <motion.div
+                      animate={{ opacity: [0.3, 0.7, 0.3] }}
                       transition={{ duration: 2, repeat: Infinity }}
-                      className="absolute inset-0 bg-jarvis-blue/20 rounded-full blur-xl pointer-events-none"
+                      className="absolute inset-0 bg-jarvis-blue/40 rounded-full blur-2xl pointer-events-none"
                     />
                   )}
 
@@ -420,10 +426,10 @@ export const JarvisUI: React.FC = () => {
               </div>
               
               <motion.div
-                className="absolute inset-0 rounded-full border border-jarvis-blue/30 pointer-events-none"
-                animate={{ scale: [0.95, 1.05, 0.95], opacity: [0.4, 0.8, 0.4] }}
+                className="absolute inset-0 rounded-full border border-jarvis-blue/50 pointer-events-none"
+                animate={{ scale: [0.95, 1.05, 0.95], opacity: [0.6, 1, 0.6] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                style={{ boxShadow: "0 0 30px rgba(255,60,60,0.25)" }}
+                style={{ boxShadow: "0 0 50px rgba(255,60,60,0.45), inset 0 0 30px rgba(255,60,60,0.2)" }}
               />
               
               <motion.div 
