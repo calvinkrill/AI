@@ -473,8 +473,21 @@ export const useLiveAPI = () => {
 
   const handleYoutubePlay = async (query: string) => {
     try {
+      let apiKey = GEMINI_API_KEY;
+
+      if (!apiKey) {
+        try {
+          const res = await fetch('/api/gemini-key');
+          if (!res.ok) throw new Error('Failed to fetch API key');
+          const data = await res.json();
+          apiKey = data.key;
+        } catch (error) {
+          return { success: false, error: "Gemini API key not configured" };
+        }
+      }
+
       // Use Google Search to find the YouTube video ID
-      const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY! });
+      const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: "gemini-3-flash-preview",
         contents: `Find the YouTube video ID for the song: ${query}. Return ONLY the 11-character video ID.`,
@@ -555,7 +568,20 @@ export const useLiveAPI = () => {
     setIsConnecting(true);
 
     try {
-      const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY! });
+      let apiKey = GEMINI_API_KEY;
+
+      if (!apiKey) {
+        try {
+          const res = await fetch('/api/gemini-key');
+          if (!res.ok) throw new Error('Failed to fetch API key');
+          const data = await res.json();
+          apiKey = data.key;
+        } catch (error) {
+          throw new Error('Gemini API key not configured. Please set VITE_GEMINI_API_KEY environment variable.');
+        }
+      }
+
+      const ai = new GoogleGenAI({ apiKey });
       const personaList = Array.isArray(personalities) ? personalities : [];
       const selected = personaList.find(p => p.id === activePersonalityId) || personaList[0] || { id: 'jarvis', name: 'JARVIS', instruction: "You are JARVIS, the highly advanced AI assistant created by Tony Stark." };
       const baseInstruction = selected.instruction;
